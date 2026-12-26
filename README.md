@@ -6,7 +6,7 @@
 
 ### Как установить
 
-Для работы рекомендуется **Python 3.12**.
+Для работы рекомендуется **Python 3.12**, для Strapi — **Node.js 16–20**.
 
 1. Скачайте код проекта и перейдите в папку с ним:
    ```bash
@@ -16,7 +16,7 @@
 
 2. Создайте виртуальное окружение и установите зависимости:
    ```bash
-   python -m venv venv
+   python3.12 -m venv venv
    source venv/bin/activate
    pip install -r requirements.txt
    ```
@@ -28,10 +28,23 @@
    ```
 
 3. Запустите **Redis** (локально или через Docker) и **Strapi CMS** из папки `my-shop`:
+
+   Redis через Docker:
+   ```bash
+   docker run -d -p 6379:6379 --name fish-redis redis
+   ```
+
+   Strapi:
    ```bash
    cd my-shop
    npm install
    npm run develop
+   ```
+
+   Для запуска бота откройте отдельный терминал и, если вы всё ещё в
+   `my-shop`, вернитесь в корень проекта:
+   ```bash
+   cd ..
    ```
 
 ---
@@ -76,7 +89,10 @@ DATABASE_PASSWORD=
 
 ### Как запустить
 
-Убедитесь, что Strapi и Redis запущены, после чего стартуйте бота из корневой папки проекта:
+Убедитесь, что Strapi и Redis запущены, файл `.env` создан по образцу
+`.env.example` и виртуальное окружение активировано
+(`source venv/bin/activate` или `.\venv\Scripts\activate`). Затем в отдельном
+терминале из корневой папки проекта стартуйте бота:
 
 ```bash
 python main.py
