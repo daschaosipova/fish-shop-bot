@@ -10,7 +10,7 @@
 
 1. Скачайте код проекта и перейдите в папку с ним:
    ```bash
-   git clone <ссылка на репозиторий>
+   git clone https://github.com/daschaosipova/fish-shop-bot.git
    cd fish-shop-bot
    ```
 
