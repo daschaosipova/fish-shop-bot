@@ -1,0 +1,25 @@
+# Python и окружение
+venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+
+# IDE и система
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Strapi (Node.js, локальная база и загруженные медиафайлы)
+my-shop/node_modules/
+my-shop/.cache/
+my-shop/build/
+my-shop/.tmp/
+my-shop/public/uploads/*
+!my-shop/public/uploads/.gitkeep

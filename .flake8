@@ -1,0 +1,4 @@
+[flake8]
+max-line-length = 79
+extend-ignore = E203, W503
+exclude = .git, venv, __pycache__, my-shop/node_modules, my-shop/venv
