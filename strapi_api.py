@@ -42,9 +42,9 @@ def get_or_create_customer(strapi_url, strapi_token, telegram_id):
             'telegram_id': str(telegram_id),
         }
     }
-    create_response = requests.post(url, headers=headers, json=payload)
-    create_response.raise_for_status()
-    return create_response.json()['data']
+    response = requests.post(url, headers=headers, json=payload)
+    response.raise_for_status()
+    return response.json()['data']
 
 
 def get_or_create_cart(strapi_url, strapi_token, telegram_id):
@@ -67,9 +67,9 @@ def get_or_create_cart(strapi_url, strapi_token, telegram_id):
             'customer': int(customer['id']),
         }
     }
-    create_response = requests.post(url, headers=headers, json=payload)
-    create_response.raise_for_status()
-    return create_response.json()['data']
+    response = requests.post(url, headers=headers, json=payload)
+    response.raise_for_status()
+    return response.json()['data']
 
 
 def add_product_to_cart(
@@ -95,11 +95,11 @@ def add_product_to_cart(
                 'weight': current_weight + weight,
             }
         }
-        update_response = requests.put(
+        response = requests.put(
             f'{url}/{item_id}', headers=headers, json=payload
         )
-        update_response.raise_for_status()
-        return update_response.json()['data']
+        response.raise_for_status()
+        return response.json()['data']
 
     payload = {
         'data': {
@@ -108,9 +108,9 @@ def add_product_to_cart(
             'cart': int(cart_id),
         }
     }
-    create_response = requests.post(url, headers=headers, json=payload)
-    create_response.raise_for_status()
-    return create_response.json()['data']
+    response = requests.post(url, headers=headers, json=payload)
+    response.raise_for_status()
+    return response.json()['data']
 
 
 def remove_item_from_cart(strapi_url, strapi_token, item_id):
@@ -131,6 +131,6 @@ def update_customer_email(strapi_url, strapi_token, telegram_id, email):
             'email': email,
         }
     }
-    update_response = requests.put(url, headers=headers, json=payload)
-    update_response.raise_for_status()
-    return update_response.json()['data']
+    response = requests.put(url, headers=headers, json=payload)
+    response.raise_for_status()
+    return response.json()['data']
