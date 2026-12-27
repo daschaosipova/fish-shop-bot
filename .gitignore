@@ -16,10 +16,8 @@ Thumbs.db
 .mypy_cache/
 .ruff_cache/
 
-# Strapi (Node.js, локальная база и загруженные медиафайлы)
-my-shop/node_modules/
-my-shop/.cache/
-my-shop/build/
-my-shop/.tmp/
-my-shop/public/uploads/*
-!my-shop/public/uploads/.gitkeep
+# Локальный Strapi и конфиги инструментов
+my-shop/
+.flake8
+pyproject.toml
+.gitattributes

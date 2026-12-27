@@ -1,12 +1,23 @@
 # Telegram-бот для магазина морепродуктов
 
-Чат-бот для продажи морепродуктов с интеграцией в Strapi CMS и хранением состояний пользователей в Redis. Позволяет просматривать каталог с фото и описаниями, управлять корзиной (добавлять и удалять позиции) и оставлять контакты для оформления заказа через inline-кнопки.
+Чат-бот для продажи морепродуктов. Работает с каталогом и корзиной через
+внешний API Strapi и хранит состояния пользователей в Redis. Позволяет
+просматривать товары с фото и описаниями, добавлять и удалять позиции в
+корзине и оставлять email для оформления заказа через inline-кнопки.
+
+---
+
+### Что понадобится
+
+- **Python 3.12**
+- Запущенный **Redis** (локально или на удалённом хосте)
+- Запущенный **Strapi** с типами `products`, `customers`, `carts`, `cart-items`
+  и API-токеном. Strapi — отдельный сервис, его код в этом репозитории не
+  входит.
 
 ---
 
 ### Как установить
-
-Для работы рекомендуется **Python 3.12**, для Strapi — **Node.js 16–20**.
 
 1. Скачайте код проекта и перейдите в папку с ним:
    ```bash
@@ -27,24 +38,9 @@
    pip install -r requirements.txt
    ```
 
-3. Запустите **Redis** (локально или через Docker) и **Strapi CMS** из папки `my-shop`:
-
-   Redis через Docker:
+3. Запустите Redis, например через Docker:
    ```bash
    docker run -d -p 6379:6379 --name fish-redis redis
-   ```
-
-   Strapi:
-   ```bash
-   cd my-shop
-   npm install
-   npm run develop
-   ```
-
-   Для запуска бота откройте отдельный терминал и, если вы всё ещё в
-   `my-shop`, вернитесь в корень проекта:
-   ```bash
-   cd ..
    ```
 
 ---
@@ -62,37 +58,21 @@ DATABASE_PORT=6379
 DATABASE_PASSWORD=
 ```
 
-`DATABASE_PASSWORD` можно оставить пустым, если локальный Redis запущен без пароля.
-
----
-
-### Модели Strapi и права API-токена
-
-Схемы моделей находятся в `my-shop/src/api/`:
-
-- **Product** (`products`): `title`, `description`, `picture` (media),
-  `price` (decimal), связь `oneToMany` с `cart-items`.
-- **Customer** (`customers`): `telegram_id`, `email`, связь `oneToOne` с `cart`.
-- **Cart** (`carts`): связи `oneToOne` с `customer` и `oneToMany`
-  с `cart-items`.
-- **Cart item** (`cart-items`): `weight` (float), связи `manyToOne`
-  с `cart` и `product`.
-
-В Strapi создайте API-токен (Settings → API Tokens) с правами `find`,
-`findOne`, `create`, `update`, `delete` для `product`, `customer`, `cart` и
-`cart-item` (или токен типа Full access) и запишите его в `STRAPI_TOKEN`.
-Картинки из `/uploads` отдаются публично middleware `strapi::public`.
-Товары нужно опубликовать в Content Manager: для моделей включён
-`draftAndPublish`.
+- `TELEGRAM_TOKEN` — токен бота от [@BotFather](https://t.me/BotFather).
+- `STRAPI_URL` — адрес запущенного Strapi (может быть на удалённом хосте).
+- `STRAPI_TOKEN` — API-токен Strapi с правами `find`, `findOne`, `create`,
+  `update`, `delete` для `product`, `customer`, `cart` и `cart-item`.
+- `DATABASE_HOST`, `DATABASE_PORT`, `DATABASE_PASSWORD` — подключение к Redis;
+  пароль можно оставить пустым, если Redis запущен без пароля.
 
 ---
 
 ### Как запустить
 
-Убедитесь, что Strapi и Redis запущены, файл `.env` создан по образцу
-`.env.example` и виртуальное окружение активировано
-(`source venv/bin/activate` или `.\venv\Scripts\activate`). Затем в отдельном
-терминале из корневой папки проекта стартуйте бота:
+Убедитесь, что Redis и Strapi доступны, файл `.env` создан по образцу
+`.env.example`, а виртуальное окружение активировано
+(`source venv/bin/activate` или `.\venv\Scripts\activate`). Из корневой папки
+проекта запустите бота:
 
 ```bash
 python main.py
