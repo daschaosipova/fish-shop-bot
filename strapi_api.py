@@ -3,25 +3,19 @@ from io import BytesIO
 import requests
 
 
-def get_headers(strapi_token):
-    return {
-        'Authorization': f'Bearer {strapi_token}',
-    }
-
-
 def get_products(strapi_url, strapi_token):
     url = f'{strapi_url}/api/products'
-    response = requests.get(url, headers=get_headers(strapi_token))
+    headers = {'Authorization': f'Bearer {strapi_token}'}
+    response = requests.get(url, headers=headers)
     response.raise_for_status()
     return response.json()['data']
 
 
 def get_product_by_id(strapi_url, strapi_token, product_id):
     url = f'{strapi_url}/api/products/{product_id}'
+    headers = {'Authorization': f'Bearer {strapi_token}'}
     params = {'populate': 'picture'}
-    response = requests.get(
-        url, headers=get_headers(strapi_token), params=params
-    )
+    response = requests.get(url, headers=headers, params=params)
     response.raise_for_status()
     return response.json()['data']
 
@@ -34,7 +28,7 @@ def get_product_image(strapi_url, picture_url):
 
 def get_or_create_customer(strapi_url, strapi_token, telegram_id):
     url = f'{strapi_url}/api/customers'
-    headers = get_headers(strapi_token)
+    headers = {'Authorization': f'Bearer {strapi_token}'}
     params = {'filters[telegram_id][$eq]': str(telegram_id)}
 
     response = requests.get(url, headers=headers, params=params)
@@ -56,7 +50,7 @@ def get_or_create_customer(strapi_url, strapi_token, telegram_id):
 def get_or_create_cart(strapi_url, strapi_token, telegram_id):
     customer = get_or_create_customer(strapi_url, strapi_token, telegram_id)
     url = f'{strapi_url}/api/carts'
-    headers = get_headers(strapi_token)
+    headers = {'Authorization': f'Bearer {strapi_token}'}
     params = {
         'filters[customer][id][$eq]': customer['id'],
         'populate[cart_items][populate][0]': 'product',
@@ -82,7 +76,7 @@ def add_product_to_cart(
     strapi_url, strapi_token, cart_id, product_id, weight=1.0
 ):
     url = f'{strapi_url}/api/cart-items'
-    headers = get_headers(strapi_token)
+    headers = {'Authorization': f'Bearer {strapi_token}'}
     params = {
         'filters[cart][id][$eq]': cart_id,
         'filters[product][id][$eq]': product_id,
@@ -121,7 +115,8 @@ def add_product_to_cart(
 
 def remove_item_from_cart(strapi_url, strapi_token, item_id):
     url = f'{strapi_url}/api/cart-items/{item_id}'
-    response = requests.delete(url, headers=get_headers(strapi_token))
+    headers = {'Authorization': f'Bearer {strapi_token}'}
+    response = requests.delete(url, headers=headers)
     response.raise_for_status()
     return response.json()['data']
 
@@ -130,7 +125,7 @@ def update_customer_email(strapi_url, strapi_token, telegram_id, email):
     customer = get_or_create_customer(strapi_url, strapi_token, telegram_id)
     customer_id = customer['id']
     url = f'{strapi_url}/api/customers/{customer_id}'
-    headers = get_headers(strapi_token)
+    headers = {'Authorization': f'Bearer {strapi_token}'}
     payload = {
         'data': {
             'email': email,
